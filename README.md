@@ -1,281 +1,268 @@
-# 🟦 Modul 4 — SQL Dasar (CRUD)
+# 🟦 Modul 5 — Relasi One-to-Many
 
 **🎯 Tujuan Modul**
+
 Setelah modul ini, siswa mampu:
 
-- Mengambil data dari database (SELECT)
-- Menambahkan data baru (INSERT)
-- Mengubah data yang sudah ada (UPDATE)
-- Menghapus data (DELETE)
-- Menjalankan query SQL dengan aman dan benar
+- Memahami apa itu relasi database
+- Membedakan jenis-jenis relasi
+- Menerapkan **foreign key**
+- Menghubungkan tabel **kelas & siswa**
+- Mengambil data relasi menggunakan **INNER JOIN**
+- Menampilkan data siswa per kelas
 
-## 🔹 A. SELECT — Mengambil Data
+## 1️⃣ Apa itu Relasi Database
 
-### 1️⃣ Fungsi SELECT
+**📘 Teori**
+**Relasi database** adalah **hubungan antar tabel** yang saling terhubung melalui kolom tertentu.
+
+📌 Kenapa perlu relasi?
+
+- Menghindari data duplikat
+- Database lebih rapi & efisien
+- Mudah dikembangkan
+
+Analogi:
+
+- Kelas dan siswa
+- Satu kelas berisi banyak siswa
+- Nama kelas tidak perlu ditulis berulang di tabel siswa
+
+**🛠️ Identifikasi Relasi**
+
+Jawab secara logika:
+
+- Apakah satu siswa bisa punya banyak kelas?
+- Apakah satu kelas bisa punya banyak siswa?
+
+👉 Jawaban ini menentukan **jenis relasi**
+
+## 2️⃣ Jenis-Jenis Relasi Database
+
+### 🔹 One-to-One (Overview)
+
+- 1 data ↔ 1 data
+- Contoh:
+  - User ↔ Profile
+
+📌 Jarang dipakai untuk pemula
+
+### 🔹 One-to-Many (FOKUS)
+
+- 1 data ↔ banyak data
+- Contoh:
+  - 1 kelas → banyak siswa
+  - 1 kategori → banyak produk
+
+📌 **Relasi paling sering dipakai**
+
+### 🔹 Many-to-Many (Overview)
+
+- Banyak ↔ banyak
+- Contoh:
+  - Mahasiswa ↔ Mata kuliah
+
+📌 Butuh tabel penghubung (lanjutan materi)
+
+**🛠️ Klasifikasi Relasi**
+Tentukan jenis relasi:
+
+- Kelas ↔ Siswa → ?
+- Produk ↔ Kategori → ?
+- User ↔ Alamat → ?
+
+## 3️⃣ Konsep Foreign Key
 
 **📘 Teori**
 
-`SELECT` digunakan untuk **mengambil / menampilkan data** dari tabel.
-📌 Tanpa SELECT, kita **tidak bisa melihat isi database**.
+**Foreign Key (FK)** adalah:
 
-**🛠️ Masuk ke SQL Tab**
+- Kolom penghubung antar tabel
+- Mengacu ke **Primary Key** tabel lain
 
-1. Buka **phpMyAdmin**
-2. Pilih database db_sekolah
-3. Klik tab **SQL**
-4. Semua query ditulis di sini
+📌 Aturan penting:
 
-### 2️⃣ SELECT Semua Data
+- FK harus sama tipe datanya dengan PK yang dituju
+
+Contoh:
+
+- kelas.id → PK
+- siswa.kelas_id → FK
+
+**🛠️ Menentukan Foreign Key**
+
+Dari tabel:
+
+- kelas(id)
+- siswa(kelas_id)
+
+Jawaban:
+
+- siswa.kelas_id adalah **Foreign Key**
+
+## 4️⃣ Contoh Kasus: 1 Kelas → Banyak Siswa
 
 **📘 Teori**
-Untuk menampilkan **seluruh kolom dan seluruh baris**.
 
-**🛠️ Praktik**
+Struktur relasi:
+
+```txt
+kelas
+-----
+id (PK)
+nama_kelas
+
+siswa
+-----
+id (PK)
+nama
+kelas_id (FK)
+```
+
+📌 Satu kelas bisa direferensikan oleh banyak siswa.
+
+## Praktik Menghubungkan Tabel dengan Foreign Key
+
+**🛠️ Langkah 1 Pastikan Engine InnoDB**
+
+1. Klik tabel `siswa`
+2. Tab **Operations**
+3. Storage Engine: **InnoDB**
+
+📌 Foreign key hanya bekerja di InnoDB
+
+**🛠️ Langkah 2 Menambahkan Foreign Key**
+
+Buka **SQL Tab**, jalankan:
 
 ```sql
-SELECT * FROM siswa;
+ALTER TABLE siswa
+ADD CONSTRAINT fk_siswa_kelas
+FOREIGN KEY (kelas_id)
+REFERENCES kelas(id);
+```
+
+✔️ Jika tidak ada error → relasi berhasil dibuat
+
+## Aturan Foreign Key
+
+**📘 Teori**
+
+### 🔹 ON DELETE
+
+Menentukan apa yang terjadi jika data di tabel induk dihapus.
+Pilihan:
+
+- RESTRICT → ditolak
+- CASCADE → ikut terhapus
+- SET NULL → jadi NULL
+
+### 🔹 ON UPDATE
+
+Menentukan apa yang terjadi jika PK diubah.
+
+### 🛠️ Praktik Foreign Key dengan Aturan
+
+```sql
+ALTER TABLE siswa
+DROP FOREIGN KEY fk_siswa_kelas;
+
+ALTER TABLE siswa
+ADD CONSTRAINT fk_siswa_kelas
+FOREIGN KEY (kelas_id)
+REFERENCES kelas(id)
+ON DELETE CASCADE
+ON UPDATE CASCADE;
+```
+
+📌 Artinya:
+
+- Jika kelas dihapus → siswa ikut terhapus
+- Jika id kelas berubah → otomatis update
+
+## JOIN Dasar — INNER JOIN
+
+**📘 Teori**
+
+**JOIN** digunakan untuk:
+
+- Menggabungkan data dari lebih dari satu tabel
+
+**INNER JOIN**:
+
+- Hanya menampilkan data yang saling berhubungan
+
+**🛠️ Praktik INNER JOIN Sederhana**
+
+```sql
+SELECT siswa.nama, kelas.nama_kelas
+FROM siswa
+INNER JOIN kelas
+ON siswa.kelas_id = kelas.id;
 ```
 
 ✔️ Output:
 
-- Semua data siswa
-- Semua kolom ditampilkan
+- Nama siswa
+- Nama kelas masing-masing
 
-📌 `*` artinya **semua kolom**
+📌 Ini **inti relasi database**
 
-### 3️⃣ SELECT Kolom Tertentu
+## Praktik Menampilkan Nama Siswa + Nama Kelas
 
-**📘 Teori**
-Digunakan jika kita **tidak butuh semua kolom**.
-
-**🛠️ Praktik**
+**🛠️ Query Lengkap**
 
 ```sql
-SELECT nama, alamat FROM siswa;
+SELECT
+  siswa.id,
+  siswa.nama,
+  kelas.nama_kelas,
+  siswa.alamat
+FROM siswa
+INNER JOIN kelas
+ON siswa.kelas_id = kelas.id;
+```
+
+✔️ Data tampil rapi & informatif
+
+## Studi Kasus Mini — Data Siswa per Kelas
+
+**📘 Kasus**
+Guru ingin melihat:
+“Daftar siswa untuk setiap kelas”
+
+🛠️ Praktik Filter per Kelas
+
+```sql
+SELECT siswa.nama, kelas.nama_kelas
+FROM siswa
+INNER JOIN kelas
+ON siswa.kelas_id = kelas.id
+WHERE kelas.nama_kelas = 'RPL X';
 ```
 
 ✔️ Output:
 
-- Hanya kolom `nama` dan `alamat`
+- Hanya siswa kelas RPL X
 
-📌 Lebih efisien dan rapi
-
-### 4️⃣ WHERE (Filter Data)
-
-**📘 Teori**
-`WHERE` digunakan untuk **menyaring data berdasarkan kondisi**.
-
-**🛠️ Praktik — Siswa Berdasarkan Kelas**
+**🛠️ Praktik Hitung Jumlah Siswa per Kelas**
 
 ```sql
-SELECT * FROM siswa
-WHERE kelas_id = 1;
+SELECT kelas.nama_kelas, COUNT(siswa.id) AS jumlah_siswa
+FROM kelas
+INNER JOIN siswa
+ON kelas.id = siswa.kelas_id
+GROUP BY kelas.nama_kelas;
 ```
 
-✔️ Output:
+📌 Ini sering dipakai di laporan
 
-- Hanya siswa yang kelasnya kelas_id = 1
-
-### 5️⃣ ORDER BY (Mengurutkan Data)
-
-**📘 Teori**
-Mengurutkan data:
-
-- `ASC` → A–Z / kecil–besar
-- `DESC` → Z–A / besar–kecil
-
-**🛠️ Praktik**
-
-```sql
-SELECT * FROM siswa
-ORDER BY nama ASC;
-```
-
-✔️ Output:
-
-- Data diurutkan berdasarkan nama
-
-### 6️⃣ LIMIT (Membatasi Data)
-
-**📘 Teori**
-
-Digunakan untuk:
-
-- Menampilkan sebagian data saja
-- Pagination
-
-**🛠️ Praktik**
-
-```sql
-SELECT * FROM siswa
-LIMIT 3;
-```
-
-✔️ Output:
-
-- Hanya 3 data pertama
-
-### ✅ Praktik Gabungan SELECT
-
-```sql
-SELECT nama, alamat FROM siswa
-WHERE kelas_id = 2
-ORDER BY nama ASC
-LIMIT 2;
-```
-
-## 🔹 B. INSERT — Menambah Data
-
-### 1️⃣ Fungsi INSERT
-
-**📘 Teori**
-
-`INSERT` digunakan untuk **menambahkan data baru** ke tabel.
-
-### 2️⃣ INSERT Satu Data
-
-**🛠️ Praktik**
-
-```sql
-INSERT INTO siswa (nama, kelas_id, alamat)
-VALUES ('Rina', 1, 'Bandung');
-```
-
-✔️ Output:
-
-- 1 row inserted
-
-📌 `id` tidak diisi karena **auto increment**
-
-### 3️⃣ INSERT Banyak Data Sekaligus
-
-**📘 Teori**
-Lebih efisien daripada satu per satu.
-
-**🛠️ Praktik**
-
-```sql
-INSERT INTO siswa (nama, kelas_id, alamat)
-VALUES
-('Doni', 2, 'Jakarta'),
-('Sari', 1, 'Surabaya'),
-('Fajar', 3, 'Malang');
-```
-
-✔️ Output:
-
-- 3 rows inserted
-
-### 4️⃣ INSERT via SQL vs Form
-
-| SQL               | Form phpMyAdmin |
-| ----------------- | --------------- |
-| Cepat             | Lebih visual    |
-| Dipakai developer | Cocok pemula    |
-| Bisa bulk data    | Manual          |
-
-📌 Developer **wajib bisa SQL**
-
-## 🔹 C. UPDATE — Mengubah Data
-
-### 1️⃣ Fungsi UPDATE
-
-**📘 Teori**
-
-`UPDATE` digunakan untuk **mengubah data yang sudah ada**.
-
-### 2️⃣ UPDATE dengan WHERE
-
-**🛠️ Praktik — Mengubah Nama**
-
-```sql
-UPDATE siswa
-SET nama = 'Rina Putri'
-WHERE id = 1;
-```
-
-✔️ Output:
-
-- 1 row affected
-
-**🛑 Bahaya UPDATE Tanpa WHERE**
-
-❌ SALAH:
-
-```sql
-UPDATE siswa
-SET kelas_id = 2;
-```
-
-⚠️ Dampak:
-
-- SEMUA siswa pindah kelas
-
-📌 **Wajib pakai WHERE**
-
-**🛠️ Praktik Aman**
-
-```sql
-UPDATE siswa
-SET kelas_id = 3
-WHERE nama = 'Doni';
-```
-
-## 🔹 D. DELETE — Menghapus Data
-
-### 1️⃣ Fungsi DELETE
-
-**📘 Teori**
-`DELETE` digunakan untuk **menghapus data dari tabel**.
-
-### 2️⃣ DELETE dengan WHERE
-
-**🛠️ Praktik — Hapus Satu Siswa**
-
-```sql
-DELETE FROM siswa
-WHERE id = 5;
-```
-
-✔️ Output:
-
-- 1 row deleted
-
-### 3️⃣ DELETE Berdasarkan Kondisi
-
-**🛠️ Praktik**
-
-```sql
-DELETE FROM siswa
-WHERE kelas_id = 3;
-```
-
-✔️ Output:
-
-- Semua siswa kelas 3 terhapus
-
-### 4️⃣ DELETE vs TRUNCATE
-
-| DELETE           | TRUNCATE         |
-| ---------------- | ---------------- |
-| Bisa pakai WHERE | Tidak bisa WHERE |
-| Hapus sebagian   | Hapus semua      |
-| Lebih aman       | Sangat berbahaya |
-
-❌ TRUNCATE:
-
-```sql
-TRUNCATE TABLE siswa;
-```
-
-⚠️ Semua data hilang!
-
-## 📝 Tugas
+## 📝 Tugas Mandiri
 
 **🎯 Instruksi**
 
-1. Tampilkan semua data siswa
-2. Tampilkan siswa dengan kelas_id = 1
-3. Tambahkan 2 siswa baru
-4. Ubah alamat salah satu siswa
-5. Hapus satu siswa berdasarkan id
+1. Pastikan tabel kelas & siswa terhubung FK
+2. Tampilkan:
+   - Nama siswa + nama kelas
+3. Tampilkan siswa hanya dari 1 kelas tertentu
+4. Hitung jumlah siswa per kelas
