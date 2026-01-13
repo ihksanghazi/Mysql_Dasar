@@ -1,275 +1,271 @@
-# 🟦 Modul 2 — MySQL & phpMyAdmin
+# 🟦 Modul 3 — Tabel & Relasi
 
 **🎯 Tujuan Modul**
+Setelah modul ini, siswa mampu:
 
-Setelah menyelesaikan modul ini, siswa mampu:
+- Memahami apa itu tabel database dan strukturnya
+- Menentukan tipe data yang tepat
+- Menggunakan **Primary Key** dan **Auto Increment**
+- Menerapkan **best practice penamaan**
+- Membuat tabel `siswa` dan `kelas`
+- Mengisi data manual melalui phpMyAdmin
+- Memahami konsep dasar relasi antar tabel
 
-- Memahami peran MySQL dan phpMyAdmin
-- Menjalankan server database lokal
-- Membuat, mengakses, dan menghapus database
-- Mengenal konsep user & password database
+## 1️⃣ Apa itu Tabel
 
-## 1️⃣ Apa itu MySQL (DBMS)
+**📘 Teori**
+**Tabel** adalah tempat penyimpanan data dalam database yang:
+
+- Berbentuk baris dan kolom
+- Mirip spreadsheet, tapi lebih terstruktur dan aman
+
+📌 Analogi:
+
+- Database = lemari arsip
+- Tabel = laci
+- Record = satu map
+- Field = informasi di map
+
+**🛠️ Mengenali Tabel**
+Buka **phpMyAdmin** → db_sekolah
+Jika belum ada tabel, itu **normal**.
+
+✍️ Pertanyaan:
+
+- Kenapa satu database bisa punya banyak tabel?
+
+## 2️⃣ Struktur Tabel
 
 **📘 Teori**
 
-**MySQL** adalah:
+### 🔹 Nama Kolom (Field)
 
-- Sistem manajemen database **(DBMS – Database Management System)**
-- Digunakan untuk menyimpan dan mengelola data
-- Berbasis **relational database** (data disimpan dalam tabel)
+Adalah jenis data yang disimpan, contoh:
 
-📌 MySQL **bukan bahasa pemrograman**, tapi **mesin pengelola data**.
+- nama
+- kelas
+- alamat
 
-Contoh data yang disimpan MySQL:
+### 🔹 Tipe Data
 
-- Data user
-- Data siswa
-- Data produk
-- Data transaksi
+Menentukan jenis **isi kolom**.
+| Tipe Data | Fungsi | Contoh |
+| --------- | ------------ | ---------- |
+| INT | Angka | 1, 25 |
+| VARCHAR | Teks pendek | Andi |
+| TEXT | Teks panjang | Alamat |
+| DATE | Tanggal | 2026-01-01 |
 
-**🛠️ Mengenali Peran MySQL**
+📌 Salah tipe data = database tidak optimal.
 
-Jawab secara lisan / tertulis:
+**🛠️ Menentukan Tipe Data**
 
-- Tanpa MySQL, data aplikasi disimpan di mana?
-- Apa yang terjadi jika server mati?
+Tentukan tipe data yang tepat:
+| Data | Tipe Data |
+| ------------- | --------- |
+| Nama siswa | VARCHAR |
+| Nomor absen | INT |
+| Tanggal lahir | DATE |
 
-👉 Kesimpulan: **MySQL membuat data tersimpan permanen**.
-
-## 2️⃣ Apa itu phpMyAdmin
+## 3️⃣ Primary Key
 
 **📘 Teori**
-**phpMyAdmin** adalah:
+**Primary Key (PK)** adalah:
 
-- Aplikasi berbasis web
-- Digunakan untuk mengelola MySQL
+- Kolom identitas unik
+- Tidak boleh sama
+- Tidak boleh kosong
 
-Bisa:
+📌 Biasanya:
 
-- Membuat database
-- Membuat tabel
-- Menjalankan SQL
-- Melihat data
+- `id`
 
-📌 phpMyAdmin = **dashboard / panel kontrol MySQL**
+Fungsi Primary Key:
 
-**🛠️ Akses phpMyAdmin**
+- Membedakan setiap record
+- Digunakan untuk relasi antar tabel
 
-1. Jalankan XAMPP / Laragon
-2. Aktifkan Apache & MySQL
-3. Buka browser
-4. Akses:
+**🛠️ Menentukan Primary Key**
+
+Contoh:
+| id | nama |
+| -- | ---- |
+| 1 | Andi |
+| 2 | Budi |
+
+✔️ `id` cocok jadi Primary Key
+❌ `nama` tidak cocok (bisa sama)
+
+## 4️⃣ Auto Increment
+
+**📘 Teori**
+
+**Auto Increment** membuat nilai kolom:
+
+- Bertambah otomatis
+- Tidak perlu diisi manual
+
+Contoh:
 
 ```txt
-http://localhost/phpmyadmin
+1 → 2 → 3 → 4
 ```
 
-✔️ Jika tampil halaman phpMyAdmin → berhasil
+📌 Biasanya dipakai pada **Primary Key**
 
-## 3️⃣ Peran MySQL dalam Web (PHP + MySQL)
+**🛠️ Simulasi Auto Increment**
+Jika kita menambah data baru:
+
+- MySQL otomatis mengisi id
+- Developer fokus ke data lain
+
+## 5️⃣ Aturan Penamaan Tabel & Kolom (Best Practice)
 
 **📘 Teori**
 
-Arsitektur web sederhana:
+### 🔹 Aturan Umum
+
+✅ Huruf kecil
+✅ Tanpa spasi
+✅ Gunakan underscore \_
+❌ Hindari kata ambigu
+
+### 🔹 Contoh Benar & Salah
+
+| Benar         | Salah     |
+| ------------- | --------- |
+| siswa         | DataSiswa |
+| no_hp         | nomor hp  |
+| tanggal_lahir | tglLhr    |
+
+📌 Penamaan rapi = SQL lebih mudah dibaca
+
+**🛠️ Evaluasi Penamaan**
+
+Perbaiki:
+
+- `Nama Siswa` → `nama_siswa`
+- `KelasSiswa` → `kelas`
+
+## 6️⃣ Contoh Tabel: siswa & kelas
+
+**📘 Teori**
+
+### 🔹 Tabel `kelas`
+
+| Kolom      | Tipe    |
+| ---------- | ------- |
+| id         | INT     |
+| nama_kelas | VARCHAR |
+
+### 🔹 Tabel `siswa`
+
+| Kolom    | Tipe    |
+| -------- | ------- |
+| id       | INT     |
+| nama     | VARCHAR |
+| kelas_id | INT     |
+
+📌 `kelas_id` akan digunakan untuk **relasi**
+
+## 7️⃣ Praktik
+
+### Membuat Tabel kelas
+
+**🛠️ Langkah-langkah**
+
+1. Buka **db_sekolah**
+2. Klik **Create Table**
+3. Nama tabel:
 
 ```txt
-User → Browser → PHP → MySQL
+kelas
 ```
 
-- PHP: logika aplikasi
-- MySQL: penyimpanan data
-- phpMyAdmin: alat bantu developer
+4. Jumlah kolom: **2**
+5. Klik **Create**
 
-📌 Website tanpa MySQL:
+Isi kolom:
 
-- Tidak bisa login
-- Tidak bisa simpan data
+- `id` → INT → PRIMARY KEY → AUTO INCREMENT
+- `nama_kelas` → VARCHAR(50)
 
-**🛠️ — Analisis Aplikasi**
-Pilih satu:
+✔️ Simpan
 
-- Website kampus
-- Website toko online
+### Membuat Tabel `siswa`
 
-Tuliskan:
+**🛠️ Langkah-langkah**
 
-- Data apa saja yang pasti disimpan di MySQL?
-
-## 4️⃣ Instalasi Lingkungan (XAMPP / Laragon)
-
-**📘 Teori**
-
-Kita butuh:
-
-- Apache → server web
-- MySQL → database
-- PHP → bahasa server
-
-Tool yang menyediakan semuanya:
-
-- **XAMPP**
-- **Laragon**
-
-📌 Pilih **salah satu saja**, tidak perlu dua-duanya.
-
-**🛠️ Menjalankan Server**
-
-1. Buka XAMPP / Laragon
-2. Start:
-   - Apache
-   - MySQL
-3. Pastikan status RUNNING
-
-✔️ Jika MySQL tidak error → siap lanjut
-
-## 5️⃣ Mengenal Interface phpMyAdmin
-
-**📘 Teori**
-
-### 🔹 Database List
-
-- Daftar semua database
-- Contoh:
-  - information_schema
-  - mysql
-  - test
-
-### 🔹 Table List
-
-- Muncul setelah database dipilih
-- Menampilkan tabel di database
-
-### 🔹 SQL Tab
-
-- Tempat menulis perintah SQL
-- Digunakan developer profesional
-
-**🛠️ Eksplorasi Interface**
-
-1. Klik salah satu database
-2. Lihat tab:
-   - Structure
-   - SQL
-   - Operations
-
-✍️ Tugas kecil:
-
-- Sebutkan minimal 3 menu yang kamu lihat
-
-## 6️⃣ Membuat Database Baru
-
-**📘 Teori**
-Database baru digunakan untuk:
-
-- Memisahkan data tiap aplikasi
-- Menjaga kerapian & keamanan
-
-📌 Satu aplikasi → satu database (best practice)
-
-**🛠️ Membuat Database db_sekolah**
-
-1. Buka phpMyAdmin
-2. Klik **New**
-3. Nama database:
+1. Klik **Create Table**
+2. Nama tabel:
 
 ```txt
-db_sekolah
+siswa
 ```
 
-4. Klik **Create**
+3. Jumlah kolom: **4**
+   Isi kolom:
+   | Nama | Tipe | Keterangan |
+   | -------- | ------------ | ------------------- |
+   | id | INT | PK + Auto Increment |
+   | nama | VARCHAR(100) | Nama siswa |
+   | kelas_id | INT | Relasi ke kelas |
+   | alamat | TEXT | Alamat |
+   ✔️ Simpan
 
-✔️ Jika muncul di database list → berhasil
+## Mengisi Data Manual lewat phpMyAdmin
 
-## 7️⃣ Mengakses Database lewat phpMyAdmin
+**🛠️ Insert Data kelas**
 
-**📘 Teori**
-Setelah database dibuat, kita bisa:
-
-- Menambahkan tabel
-- Melihat struktur
-- Menjalankan SQL
-
-**🛠️ Akses Database**
-
-1. Klik database **db_sekolah**
-2. Pastikan:
-   - Halaman kosong (belum ada tabel)
-   - Ada menu Create Table
-
-📌 Database kosong = **normal**
-
-## 8️⃣ Menghapus Database
-
-**📘 Teori**
-Database perlu dihapus jika:
-
-- Salah buat
-- Database dummy
-- Project sudah tidak dipakai
-
-⚠️ **Hati-hati!**
-Database yang dihapus **tidak bisa dikembalikan**.
-
-**🛠️ Menghapus Database Dummy**
-
-1. Buat database:
+1. Klik tabel kelas
+2. Tab Insert
+3. Isi:
 
 ```txt
-db_test
+RPL X
+RPL XI
+RPL XII
 ```
 
-2. Klik database tersebut
-3. Pilih tab **Operations**
-4. Klik **Drop the database**
-5. Konfirmasi
+**🛠️ Insert Data siswa**
 
-✔️ Database hilang dari list → sukses
+1. Klik tabel siswa
+2. Tab Insert
+3. Isi:
+   ```txt
+   Nama: Andi
+   kelas_id: 1
+   alamat: Bandung
+   ```
+   📌 `id` otomatis terisi
 
-## 9️⃣ Konsep User & Password Database (Intro)
+## Pengenalan Relasi Antar Tabel
 
 **📘 Teori**
-MySQL menggunakan:
 
-- **User**
-- **Password**
+Relasi = hubungan antar tabel
 
-Default (local):
+Contoh:
 
-- User: `root`
-- Password: (kosong)
+- 1 kelas → banyak siswa
+- kelas.id ↔ siswa.kelas_id
 
-📌 Nantinya:
+📌 Ini disebut **One-to-Many**
 
-- Setiap aplikasi punya user sendiri
-- Demi keamanan
+**🛠️ Memahami Relasi**
 
-**🛠️ Melihat User Database**
+Jawab:
 
-1. Buka phpMyAdmin
-2. Klik tab User Accounts
-3. Lihat user root
-
-✍️ Catatan:
-
-- Jangan ubah dulu (akan dibahas lanjut)
+- Jika kelas RPL X dihapus, apa dampaknya ke siswa?
+- Kenapa tidak menyimpan nama kelas langsung di tabel siswa?
 
 ## 📝 Tugas
 
 **🎯 Instruksi**
 
-1. Jalankan MySQL & Apache
-2. Buat database:
-
-```txt
-db_kampus
-```
-
-3. Akses database tersebut
-4. Buat database dummy:
-
-```txt
-db_dummy
-```
-
-5. Hapus database dummy
+1. Buat tabel kelas & siswa
+2. Tentukan primary key
+3. Aktifkan auto increment
+4. Isi minimal:
+   - 3 kelas
+   - 5 siswa
