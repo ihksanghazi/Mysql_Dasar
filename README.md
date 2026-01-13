@@ -1,271 +1,281 @@
-# 🟦 Modul 3 — Tabel & Relasi
+# 🟦 Modul 4 — SQL Dasar (CRUD)
 
 **🎯 Tujuan Modul**
 Setelah modul ini, siswa mampu:
 
-- Memahami apa itu tabel database dan strukturnya
-- Menentukan tipe data yang tepat
-- Menggunakan **Primary Key** dan **Auto Increment**
-- Menerapkan **best practice penamaan**
-- Membuat tabel `siswa` dan `kelas`
-- Mengisi data manual melalui phpMyAdmin
-- Memahami konsep dasar relasi antar tabel
+- Mengambil data dari database (SELECT)
+- Menambahkan data baru (INSERT)
+- Mengubah data yang sudah ada (UPDATE)
+- Menghapus data (DELETE)
+- Menjalankan query SQL dengan aman dan benar
 
-## 1️⃣ Apa itu Tabel
+## 🔹 A. SELECT — Mengambil Data
 
-**📘 Teori**
-**Tabel** adalah tempat penyimpanan data dalam database yang:
-
-- Berbentuk baris dan kolom
-- Mirip spreadsheet, tapi lebih terstruktur dan aman
-
-📌 Analogi:
-
-- Database = lemari arsip
-- Tabel = laci
-- Record = satu map
-- Field = informasi di map
-
-**🛠️ Mengenali Tabel**
-Buka **phpMyAdmin** → db_sekolah
-Jika belum ada tabel, itu **normal**.
-
-✍️ Pertanyaan:
-
-- Kenapa satu database bisa punya banyak tabel?
-
-## 2️⃣ Struktur Tabel
+### 1️⃣ Fungsi SELECT
 
 **📘 Teori**
 
-### 🔹 Nama Kolom (Field)
+`SELECT` digunakan untuk **mengambil / menampilkan data** dari tabel.
+📌 Tanpa SELECT, kita **tidak bisa melihat isi database**.
 
-Adalah jenis data yang disimpan, contoh:
+**🛠️ Masuk ke SQL Tab**
 
-- nama
-- kelas
-- alamat
+1. Buka **phpMyAdmin**
+2. Pilih database db_sekolah
+3. Klik tab **SQL**
+4. Semua query ditulis di sini
 
-### 🔹 Tipe Data
-
-Menentukan jenis **isi kolom**.
-| Tipe Data | Fungsi | Contoh |
-| --------- | ------------ | ---------- |
-| INT | Angka | 1, 25 |
-| VARCHAR | Teks pendek | Andi |
-| TEXT | Teks panjang | Alamat |
-| DATE | Tanggal | 2026-01-01 |
-
-📌 Salah tipe data = database tidak optimal.
-
-**🛠️ Menentukan Tipe Data**
-
-Tentukan tipe data yang tepat:
-| Data | Tipe Data |
-| ------------- | --------- |
-| Nama siswa | VARCHAR |
-| Nomor absen | INT |
-| Tanggal lahir | DATE |
-
-## 3️⃣ Primary Key
+### 2️⃣ SELECT Semua Data
 
 **📘 Teori**
-**Primary Key (PK)** adalah:
+Untuk menampilkan **seluruh kolom dan seluruh baris**.
 
-- Kolom identitas unik
-- Tidak boleh sama
-- Tidak boleh kosong
+**🛠️ Praktik**
 
-📌 Biasanya:
-
-- `id`
-
-Fungsi Primary Key:
-
-- Membedakan setiap record
-- Digunakan untuk relasi antar tabel
-
-**🛠️ Menentukan Primary Key**
-
-Contoh:
-| id | nama |
-| -- | ---- |
-| 1 | Andi |
-| 2 | Budi |
-
-✔️ `id` cocok jadi Primary Key
-❌ `nama` tidak cocok (bisa sama)
-
-## 4️⃣ Auto Increment
-
-**📘 Teori**
-
-**Auto Increment** membuat nilai kolom:
-
-- Bertambah otomatis
-- Tidak perlu diisi manual
-
-Contoh:
-
-```txt
-1 → 2 → 3 → 4
+```sql
+SELECT * FROM siswa;
 ```
 
-📌 Biasanya dipakai pada **Primary Key**
+✔️ Output:
 
-**🛠️ Simulasi Auto Increment**
-Jika kita menambah data baru:
+- Semua data siswa
+- Semua kolom ditampilkan
 
-- MySQL otomatis mengisi id
-- Developer fokus ke data lain
+📌 `*` artinya **semua kolom**
 
-## 5️⃣ Aturan Penamaan Tabel & Kolom (Best Practice)
+### 3️⃣ SELECT Kolom Tertentu
+
+**📘 Teori**
+Digunakan jika kita **tidak butuh semua kolom**.
+
+**🛠️ Praktik**
+
+```sql
+SELECT nama, alamat FROM siswa;
+```
+
+✔️ Output:
+
+- Hanya kolom `nama` dan `alamat`
+
+📌 Lebih efisien dan rapi
+
+### 4️⃣ WHERE (Filter Data)
+
+**📘 Teori**
+`WHERE` digunakan untuk **menyaring data berdasarkan kondisi**.
+
+**🛠️ Praktik — Siswa Berdasarkan Kelas**
+
+```sql
+SELECT * FROM siswa
+WHERE kelas_id = 1;
+```
+
+✔️ Output:
+
+- Hanya siswa yang kelasnya kelas_id = 1
+
+### 5️⃣ ORDER BY (Mengurutkan Data)
+
+**📘 Teori**
+Mengurutkan data:
+
+- `ASC` → A–Z / kecil–besar
+- `DESC` → Z–A / besar–kecil
+
+**🛠️ Praktik**
+
+```sql
+SELECT * FROM siswa
+ORDER BY nama ASC;
+```
+
+✔️ Output:
+
+- Data diurutkan berdasarkan nama
+
+### 6️⃣ LIMIT (Membatasi Data)
 
 **📘 Teori**
 
-### 🔹 Aturan Umum
+Digunakan untuk:
 
-✅ Huruf kecil
-✅ Tanpa spasi
-✅ Gunakan underscore \_
-❌ Hindari kata ambigu
+- Menampilkan sebagian data saja
+- Pagination
 
-### 🔹 Contoh Benar & Salah
+**🛠️ Praktik**
 
-| Benar         | Salah     |
-| ------------- | --------- |
-| siswa         | DataSiswa |
-| no_hp         | nomor hp  |
-| tanggal_lahir | tglLhr    |
+```sql
+SELECT * FROM siswa
+LIMIT 3;
+```
 
-📌 Penamaan rapi = SQL lebih mudah dibaca
+✔️ Output:
 
-**🛠️ Evaluasi Penamaan**
+- Hanya 3 data pertama
 
-Perbaiki:
+### ✅ Praktik Gabungan SELECT
 
-- `Nama Siswa` → `nama_siswa`
-- `KelasSiswa` → `kelas`
+```sql
+SELECT nama, alamat FROM siswa
+WHERE kelas_id = 2
+ORDER BY nama ASC
+LIMIT 2;
+```
 
-## 6️⃣ Contoh Tabel: siswa & kelas
+## 🔹 B. INSERT — Menambah Data
+
+### 1️⃣ Fungsi INSERT
 
 **📘 Teori**
 
-### 🔹 Tabel `kelas`
+`INSERT` digunakan untuk **menambahkan data baru** ke tabel.
 
-| Kolom      | Tipe    |
-| ---------- | ------- |
-| id         | INT     |
-| nama_kelas | VARCHAR |
+### 2️⃣ INSERT Satu Data
 
-### 🔹 Tabel `siswa`
+**🛠️ Praktik**
 
-| Kolom    | Tipe    |
-| -------- | ------- |
-| id       | INT     |
-| nama     | VARCHAR |
-| kelas_id | INT     |
-
-📌 `kelas_id` akan digunakan untuk **relasi**
-
-## 7️⃣ Praktik
-
-### Membuat Tabel kelas
-
-**🛠️ Langkah-langkah**
-
-1. Buka **db_sekolah**
-2. Klik **Create Table**
-3. Nama tabel:
-
-```txt
-kelas
+```sql
+INSERT INTO siswa (nama, kelas_id, alamat)
+VALUES ('Rina', 1, 'Bandung');
 ```
 
-4. Jumlah kolom: **2**
-5. Klik **Create**
+✔️ Output:
 
-Isi kolom:
+- 1 row inserted
 
-- `id` → INT → PRIMARY KEY → AUTO INCREMENT
-- `nama_kelas` → VARCHAR(50)
+📌 `id` tidak diisi karena **auto increment**
 
-✔️ Simpan
+### 3️⃣ INSERT Banyak Data Sekaligus
 
-### Membuat Tabel `siswa`
+**📘 Teori**
+Lebih efisien daripada satu per satu.
 
-**🛠️ Langkah-langkah**
+**🛠️ Praktik**
 
-1. Klik **Create Table**
-2. Nama tabel:
-
-```txt
-siswa
+```sql
+INSERT INTO siswa (nama, kelas_id, alamat)
+VALUES
+('Doni', 2, 'Jakarta'),
+('Sari', 1, 'Surabaya'),
+('Fajar', 3, 'Malang');
 ```
 
-3. Jumlah kolom: **4**
-   Isi kolom:
-   | Nama | Tipe | Keterangan |
-   | -------- | ------------ | ------------------- |
-   | id | INT | PK + Auto Increment |
-   | nama | VARCHAR(100) | Nama siswa |
-   | kelas_id | INT | Relasi ke kelas |
-   | alamat | TEXT | Alamat |
-   ✔️ Simpan
+✔️ Output:
 
-## Mengisi Data Manual lewat phpMyAdmin
+- 3 rows inserted
 
-**🛠️ Insert Data kelas**
+### 4️⃣ INSERT via SQL vs Form
 
-1. Klik tabel kelas
-2. Tab Insert
-3. Isi:
+| SQL               | Form phpMyAdmin |
+| ----------------- | --------------- |
+| Cepat             | Lebih visual    |
+| Dipakai developer | Cocok pemula    |
+| Bisa bulk data    | Manual          |
 
-```txt
-RPL X
-RPL XI
-RPL XII
-```
+📌 Developer **wajib bisa SQL**
 
-**🛠️ Insert Data siswa**
+## 🔹 C. UPDATE — Mengubah Data
 
-1. Klik tabel siswa
-2. Tab Insert
-3. Isi:
-   ```txt
-   Nama: Andi
-   kelas_id: 1
-   alamat: Bandung
-   ```
-   📌 `id` otomatis terisi
-
-## Pengenalan Relasi Antar Tabel
+### 1️⃣ Fungsi UPDATE
 
 **📘 Teori**
 
-Relasi = hubungan antar tabel
+`UPDATE` digunakan untuk **mengubah data yang sudah ada**.
 
-Contoh:
+### 2️⃣ UPDATE dengan WHERE
 
-- 1 kelas → banyak siswa
-- kelas.id ↔ siswa.kelas_id
+**🛠️ Praktik — Mengubah Nama**
 
-📌 Ini disebut **One-to-Many**
+```sql
+UPDATE siswa
+SET nama = 'Rina Putri'
+WHERE id = 1;
+```
 
-**🛠️ Memahami Relasi**
+✔️ Output:
 
-Jawab:
+- 1 row affected
 
-- Jika kelas RPL X dihapus, apa dampaknya ke siswa?
-- Kenapa tidak menyimpan nama kelas langsung di tabel siswa?
+**🛑 Bahaya UPDATE Tanpa WHERE**
+
+❌ SALAH:
+
+```sql
+UPDATE siswa
+SET kelas_id = 2;
+```
+
+⚠️ Dampak:
+
+- SEMUA siswa pindah kelas
+
+📌 **Wajib pakai WHERE**
+
+**🛠️ Praktik Aman**
+
+```sql
+UPDATE siswa
+SET kelas_id = 3
+WHERE nama = 'Doni';
+```
+
+## 🔹 D. DELETE — Menghapus Data
+
+### 1️⃣ Fungsi DELETE
+
+**📘 Teori**
+`DELETE` digunakan untuk **menghapus data dari tabel**.
+
+### 2️⃣ DELETE dengan WHERE
+
+**🛠️ Praktik — Hapus Satu Siswa**
+
+```sql
+DELETE FROM siswa
+WHERE id = 5;
+```
+
+✔️ Output:
+
+- 1 row deleted
+
+### 3️⃣ DELETE Berdasarkan Kondisi
+
+**🛠️ Praktik**
+
+```sql
+DELETE FROM siswa
+WHERE kelas_id = 3;
+```
+
+✔️ Output:
+
+- Semua siswa kelas 3 terhapus
+
+### 4️⃣ DELETE vs TRUNCATE
+
+| DELETE           | TRUNCATE         |
+| ---------------- | ---------------- |
+| Bisa pakai WHERE | Tidak bisa WHERE |
+| Hapus sebagian   | Hapus semua      |
+| Lebih aman       | Sangat berbahaya |
+
+❌ TRUNCATE:
+
+```sql
+TRUNCATE TABLE siswa;
+```
+
+⚠️ Semua data hilang!
 
 ## 📝 Tugas
 
 **🎯 Instruksi**
 
-1. Buat tabel kelas & siswa
-2. Tentukan primary key
-3. Aktifkan auto increment
-4. Isi minimal:
-   - 3 kelas
-   - 5 siswa
+1. Tampilkan semua data siswa
+2. Tampilkan siswa dengan kelas_id = 1
+3. Tambahkan 2 siswa baru
+4. Ubah alamat salah satu siswa
+5. Hapus satu siswa berdasarkan id
