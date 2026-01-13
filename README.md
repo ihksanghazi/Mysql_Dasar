@@ -1,280 +1,275 @@
-# 🟦 Modul 1 — Apa itu Database
+# 🟦 Modul 2 — MySQL & phpMyAdmin
 
 **🎯 Tujuan Modul**
 
-Setelah mengikuti modul ini, siswa mampu:
+Setelah menyelesaikan modul ini, siswa mampu:
 
-- Memahami konsep database dan kegunaannya
-- Membedakan data, informasi, database, dan spreadsheet
-- Menyusun data mentah menjadi struktur tabel database yang rapi
-- Memahami peran database dalam aplikasi web modern
+- Memahami peran MySQL dan phpMyAdmin
+- Menjalankan server database lokal
+- Membuat, mengakses, dan menghapus database
+- Mengenal konsep user & password database
 
-## 1️⃣ Pengertian Database
-
-**📘 Teori**
-
-**Database** adalah kumpulan data yang:
-
-- Tersusun secara terstruktur
-- Disimpan secara sistematis
-- Bisa diakses, dikelola, dan diperbarui dengan mudah menggunakan sistem tertentu
-
-📌 Intinya:
-
-- **Database = tempat penyimpanan data yang rapi dan terorganisir**
-
-Contoh:
-
-- Database mahasiswa
-- Database produk toko online
-- Database akun pengguna aplikasi
-
-**🛠️ Memahami Database dari Kehidupan Nyata**
-
-Bayangkan:
-
-- Buku absensi siswa
-- Buku kas keuangan
-- Buku daftar pelanggan
-
-👉 Semua itu **adalah database manual**.
-Database di komputer hanyalah **versi digital yang lebih rapi dan cepat**.
-
-**✍️ Tugas kecil**
-Tuliskan 3 contoh data yang menurutmu cocok disimpan dalam database.
-
-## 2️⃣ Data vs Informasi
+## 1️⃣ Apa itu MySQL (DBMS)
 
 **📘 Teori**
-| Data | Informasi |
-| -------------- | -------------------------------- |
-| Fakta mentah | Data yang sudah diolah |
-| Belum bermakna | Sudah punya arti |
-| Contoh: 80 | Contoh: Nilai ujian = 80 (Lulus) |
 
-📌 Database **menyimpan data**,
-aplikasi **mengolah data menjadi informasi**.
+**MySQL** adalah:
 
-**🛠️ Data vs Informasi**
-**Data mentah:**
+- Sistem manajemen database **(DBMS – Database Management System)**
+- Digunakan untuk menyimpan dan mengelola data
+- Berbasis **relational database** (data disimpan dalam tabel)
+
+📌 MySQL **bukan bahasa pemrograman**, tapi **mesin pengelola data**.
+
+Contoh data yang disimpan MySQL:
+
+- Data user
+- Data siswa
+- Data produk
+- Data transaksi
+
+**🛠️ Mengenali Peran MySQL**
+
+Jawab secara lisan / tertulis:
+
+- Tanpa MySQL, data aplikasi disimpan di mana?
+- Apa yang terjadi jika server mati?
+
+👉 Kesimpulan: **MySQL membuat data tersimpan permanen**.
+
+## 2️⃣ Apa itu phpMyAdmin
+
+**📘 Teori**
+**phpMyAdmin** adalah:
+
+- Aplikasi berbasis web
+- Digunakan untuk mengelola MySQL
+
+Bisa:
+
+- Membuat database
+- Membuat tabel
+- Menjalankan SQL
+- Melihat data
+
+📌 phpMyAdmin = **dashboard / panel kontrol MySQL**
+
+**🛠️ Akses phpMyAdmin**
+
+1. Jalankan XAMPP / Laragon
+2. Aktifkan Apache & MySQL
+3. Buka browser
+4. Akses:
 
 ```txt
-Nama: Andi
-Nilai: 85
+http://localhost/phpmyadmin
 ```
 
-**Informasi:**
+✔️ Jika tampil halaman phpMyAdmin → berhasil
+
+## 3️⃣ Peran MySQL dalam Web (PHP + MySQL)
+
+**📘 Teori**
+
+Arsitektur web sederhana:
 
 ```txt
-Andi lulus mata pelajaran Pemrograman dengan nilai 85
+User → Browser → PHP → MySQL
 ```
 
-**✍️ Tugas**
-Ubah data berikut menjadi informasi:
+- PHP: logika aplikasi
+- MySQL: penyimpanan data
+- phpMyAdmin: alat bantu developer
 
-```txt
-Produk: Mouse
-Harga: 50000
-Stok: 20
-```
+📌 Website tanpa MySQL:
 
-## 3️⃣ Database vs Spreadsheet (Excel)
-
-**📘 Teori**
-| Database | Spreadsheet |
-| ---------------------- | ---------------------- |
-| Cocok untuk data besar | Cocok untuk data kecil |
-| Bisa multi-user | Biasanya 1 user |
-| Aman (hak akses) | Mudah rusak |
-| Dipakai aplikasi web | Dipakai laporan manual |
-
-📌 **Excel bukan database**, tapi bisa dipakai **meniru database sederhana**.
-
-**🛠️ Simulasi Database dengan Excel / Tabel Manual**
-
-Buat tabel seperti ini di kertas atau Excel:
-| ID | Nama | Umur | Jurusan |
-| -- | ---- | ---- | ---------------- |
-| 1 | Andi | 20 | Informatika |
-| 2 | Budi | 21 | Sistem Informasi |
-
-👉 Ini adalah **bentuk dasar tabel database**.
-
-## 4️⃣ Contoh Database dalam Kehidupan Nyata
-
-**📘 Teori**
-
-### 🔹 Database Siswa
-
-Menyimpan:
-
-- Nama
-- NIS
-- Kelas
-- Alamat
-
-### 🔹 Database Produk Toko
-
-Menyimpan:
-
-- Nama produk
-- Harga
-- Stok
-- Kategori
-
-📌 Hampir semua aplikasi **butuh database**.
-
-**🛠️ Studi Kasus Data Siswa (Data Mentah)**
-
-Data mentah (acak):
-
-```txt
-Andi, X RPL, 08123, Bandung
-Budi, XI RPL, 08222, Jakarta
-Cici, X RPL, 08333, Surabaya
-```
-
-Masalah:
-
-- Tidak rapi
-- Sulit dicari
-- Tidak terstruktur
-
-## 5️⃣ Komponen Database
-
-**📘 Teori**
-
-### 🔹 Tabel
-
-- Tempat menyimpan data
-- Seperti lembar kerja Excel
-
-### 🔹 Record (Baris)
-
-- 1 baris = 1 data lengkap
-- Contoh: 1 siswa
-
-### 🔹 Field (Kolom)
-
-- Jenis data
-- Contoh: nama, kelas, umur
-
-📌 **1 tabel → banyak record → tiap record punya field**
-
-**🛠️ Mengidentifikasi Komponen**
-Dari tabel ini:
-| id | nama | kelas |
-| -- | ---- | ----- |
-| 1 | Andi | X RPL |
-
-Jawaban:
-
-- Tabel: siswa
-- Record: baris Andi
-- Field: id, nama, kelas
-
-**✍️ Tugas**
-Sebutkan:
-
-- Mana field?
-- Mana record?
-
-## 6️⃣ Jenis Database (Overview)
-
-**📘 Teori**
-
-### 🔹 Relational Database
-
-- Menggunakan tabel
-- Punya relasi antar tabel
-- Contoh: MySQL, PostgreSQL
-
-**👉 Ini yang akan kita pelajari**
-
-### 🔹 Non-Relational (NoSQL)
-
-- Tidak selalu tabel
-- Fleksibel
-- Contoh: MongoDB
-
-📌 Untuk pemula dan web PHP → **MySQL paling tepat**
-
-**🛠️ Identifikasi Jenis Database**
-| Kasus | Jenis |
-| ------------------ | ---------- |
-| Data siswa sekolah | Relational |
-| Chat realtime | NoSQL |
-| Toko online | Relational |
-
-## 7️⃣ Kenapa Database Penting untuk Aplikasi Web
-
-**📘 Teori**
-
-Tanpa database:
-
-- Data hilang saat refresh
 - Tidak bisa login
-- Tidak bisa simpan transaksi
+- Tidak bisa simpan data
 
-Dengan database:
-
-- Login & register
-- Data tersimpan permanen
-- Aplikasi dinamis
-
-📌 **Website tanpa database = website statis**
-
-**Analisis Aplikasi**
+**🛠️ — Analisis Aplikasi**
 Pilih satu:
 
-- Instagram
-- Shopee
-- Gojek
+- Website kampus
+- Website toko online
 
-Jawab:
+Tuliskan:
 
-- Data apa saja yang disimpan?
-- Kira-kira ada berapa tabel?
+- Data apa saja yang pasti disimpan di MySQL?
 
-## 8️⃣ Mengubah Data Mentah → Struktur Tabel
+## 4️⃣ Instalasi Lingkungan (XAMPP / Laragon)
 
-### 🔹 Data Mentah
+**📘 Teori**
+
+Kita butuh:
+
+- Apache → server web
+- MySQL → database
+- PHP → bahasa server
+
+Tool yang menyediakan semuanya:
+
+- **XAMPP**
+- **Laragon**
+
+📌 Pilih **salah satu saja**, tidak perlu dua-duanya.
+
+**🛠️ Menjalankan Server**
+
+1. Buka XAMPP / Laragon
+2. Start:
+   - Apache
+   - MySQL
+3. Pastikan status RUNNING
+
+✔️ Jika MySQL tidak error → siap lanjut
+
+## 5️⃣ Mengenal Interface phpMyAdmin
+
+**📘 Teori**
+
+### 🔹 Database List
+
+- Daftar semua database
+- Contoh:
+  - information_schema
+  - mysql
+  - test
+
+### 🔹 Table List
+
+- Muncul setelah database dipilih
+- Menampilkan tabel di database
+
+### 🔹 SQL Tab
+
+- Tempat menulis perintah SQL
+- Digunakan developer profesional
+
+**🛠️ Eksplorasi Interface**
+
+1. Klik salah satu database
+2. Lihat tab:
+   - Structure
+   - SQL
+   - Operations
+
+✍️ Tugas kecil:
+
+- Sebutkan minimal 3 menu yang kamu lihat
+
+## 6️⃣ Membuat Database Baru
+
+**📘 Teori**
+Database baru digunakan untuk:
+
+- Memisahkan data tiap aplikasi
+- Menjaga kerapian & keamanan
+
+📌 Satu aplikasi → satu database (best practice)
+
+**🛠️ Membuat Database db_sekolah**
+
+1. Buka phpMyAdmin
+2. Klik **New**
+3. Nama database:
 
 ```txt
-Andi, X RPL, 08123, Bandung
-Budi, XI RPL, 08222, Jakarta
+db_sekolah
 ```
 
-### 🔹 Struktur Tabel Database
+4. Klik **Create**
 
-**Nama Tabel: siswa**
-| id | nama | kelas | no_hp | alamat |
-| -- | ---- | ------ | ----- | ------- |
-| 1 | Andi | X RPL | 08123 | Bandung |
-| 2 | Budi | XI RPL | 08222 | Jakarta |
-📌 Inilah **dasar perancangan database**
+✔️ Jika muncul di database list → berhasil
 
-## 📝 Tugas Mandiri
+## 7️⃣ Mengakses Database lewat phpMyAdmin
 
-1. Buat data mentah minimal 5 siswa
+**📘 Teori**
+Setelah database dibuat, kita bisa:
 
-   **Contoh Data Mentah (Sebelum Disusun)**
-   Andi, X RPL, 08123456789, Bandung
-   Budi, XI RPL, 08129876543, Jakarta
-   Cici, X RPL, 08211222333, Surabaya
-   Dina, XII RPL, 08137778899, Semarang
-   Eko, XI RPL, 08219998877, Yogyakarta
+- Menambahkan tabel
+- Melihat struktur
+- Menjalankan SQL
 
-   **📌 Catatan:**
-   Data ini masih **acak**, belum rapi, dan belum cocok langsung masuk database.
+**🛠️ Akses Database**
 
-2. Tentukan:
+1. Klik database **db_sekolah**
+2. Pastikan:
+   - Halaman kosong (belum ada tabel)
+   - Ada menu Create Table
 
-   - Nama tabel
-   - Field yang dibutuhkan
+📌 Database kosong = **normal**
 
-3. Susun menjadi tabel database
+## 8️⃣ Menghapus Database
 
-4. Jelaskan:
-   - Mana field
-   - Mana record
+**📘 Teori**
+Database perlu dihapus jika:
+
+- Salah buat
+- Database dummy
+- Project sudah tidak dipakai
+
+⚠️ **Hati-hati!**
+Database yang dihapus **tidak bisa dikembalikan**.
+
+**🛠️ Menghapus Database Dummy**
+
+1. Buat database:
+
+```txt
+db_test
+```
+
+2. Klik database tersebut
+3. Pilih tab **Operations**
+4. Klik **Drop the database**
+5. Konfirmasi
+
+✔️ Database hilang dari list → sukses
+
+## 9️⃣ Konsep User & Password Database (Intro)
+
+**📘 Teori**
+MySQL menggunakan:
+
+- **User**
+- **Password**
+
+Default (local):
+
+- User: `root`
+- Password: (kosong)
+
+📌 Nantinya:
+
+- Setiap aplikasi punya user sendiri
+- Demi keamanan
+
+**🛠️ Melihat User Database**
+
+1. Buka phpMyAdmin
+2. Klik tab User Accounts
+3. Lihat user root
+
+✍️ Catatan:
+
+- Jangan ubah dulu (akan dibahas lanjut)
+
+## 📝 Tugas
+
+**🎯 Instruksi**
+
+1. Jalankan MySQL & Apache
+2. Buat database:
+
+```txt
+db_kampus
+```
+
+3. Akses database tersebut
+4. Buat database dummy:
+
+```txt
+db_dummy
+```
+
+5. Hapus database dummy
